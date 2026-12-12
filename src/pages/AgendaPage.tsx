@@ -322,6 +322,9 @@ const AppointmentBlock = memo(function AppointmentBlock({
   const handleResizePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     e.preventDefault();
     e.stopPropagation();
+    // A alça é uma ação de arraste, nunca um clique no agendamento.
+    didDrag.current = true;
+    openedOnPointerUp.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
     onResizeStart(appt, e.clientY);
   }, [appt, onResizeStart]);
