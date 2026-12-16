@@ -163,7 +163,9 @@ export default function ServicosPage() {
       }
       setModalOpen(false);
       setRefreshKey(k => k + 1);
-    } catch { toast.error("Erro ao salvar"); } finally { setLoading(false); }
+    } catch (error: any) {
+      toast.error(error?.message ?? "Erro ao salvar");
+    } finally { setLoading(false); }
   };
 
   const handleDeactivate = async (svc: Service) => {
@@ -347,4 +349,3 @@ export default function ServicosPage() {
     </div>
   );
 }
-
